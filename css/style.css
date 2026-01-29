@@ -1,0 +1,808 @@
+:root {
+  --bg-dark: #0B0E14;       /* Deepest Blue-Black */
+  --bg-card: #151A23;       /* Slightly lighter for cards */
+  --primary: #3B82F6;       /* Electric Blue */
+  --accent: #8B5CF6;        /* Neon Purple */
+  --text-main: #F1F5F9;     /* White-ish */
+  --text-dim: #94A3B8;      /* Grey for paragraphs */
+  --gradient: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+  --glow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  /* subtle background glow */
+  background-image: radial-gradient(circle at 50% 0%, #1e1b4b 0%, transparent 50%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Floating Glass Navbar --- */
+nav {
+  background: rgba(11, 14, 20, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.2rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -1px;
+}
+
+nav h2 span {
+  color: var(--primary);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  color: var(--primary);
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+/* --- Hero Section (The "Stunning" Part) --- */
+.hero {
+  text-align: center;
+  padding: 8rem 1rem;
+  background: transparent;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(to right, #60a5fa, #c084fc, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeIn 1s ease-in;
+}
+
+.hero p {
+  color: var(--text-dim);
+  font-size: 1.25rem;
+  max-width: 600px;
+  margin: 0 auto 3rem auto;
+}
+
+/* --- Glowing Button --- */
+.btn {
+  display: inline-block;
+  background: var(--gradient);
+  color: white;
+  padding: 15px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.6); /* Purple Glow */
+}
+
+/* --- Content Sections --- */
+section {
+  max-width: 1100px;
+  margin: 0 auto 4rem auto;
+  padding: 0 20px;
+}
+
+section h1, section h2, section h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+/* --- Card Grid (For Domains) --- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: 2rem;
+}
+
+/* --- Modern Dark Cards --- */
+.card {
+  background: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* The hover glow effect */
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: var(--text-dim);
+}
+
+/* Icon style inside cards */
+.icon-box {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #a78bfa;
+}
+
+/* --- Footer --- */
+footer {
+  margin-top: auto;
+  padding: 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.5rem; }
+  nav { flex-direction: column; gap: 1rem; padding: 1rem; }
+  nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* --- Logo Styling --- */
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo {
+  height: 45px;          /* Adjust height to fit navbar */
+  width: auto;           /* Keeps aspect ratio */
+  border-radius: 50%;    /* Makes it perfectly round */
+  border: 2px solid var(--primary); /* Adds a cool border */
+  transition: transform 0.3s ease;
+}
+
+.logo-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+/* Hover Effect */
+.logo-link:hover .nav-logo {
+  transform: rotate(10deg);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+.top-right-logo {
+    position: absolute; /* Keeps it in the corner relative to the page */
+    top: 15px;          /* Distance from the top */
+    right: 20px;        /* Distance from the right edge */
+    width: 60px;        /* Adjust size as needed */
+    height: auto;       /* Maintains aspect ratio */
+    border-radius: 50%; /* Makes the edges perfectly round */
+    z-index: 1000;      /* Ensures it sits on top of other elements */
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5); /* Optional: Adds a cool glow */
+}
+/* --- TECHNOVA BRAND BANNER STYLE (FULL WIDTH FIX) --- */
+.brand-banner {
+    position: relative;
+    width: 100%;
+    max-width: 100vw;       /* Forces it to ignore the 1100px limit */
+    left: 50%;              /* Centering trick start */
+    right: 50%;
+    margin-left: -50vw;     /* Centering trick end - pulls it to edges */
+    margin-right: -50vw;
+    
+    height: 300px;
+    background: #F0F4F8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 20px;
+    padding: 0;             /* Removes padding so colors touch the edge */
+}
+
+/* Ensure the content stays centered */
+.banner-content {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+}
+
+/* ... keep the rest of your logo/text/shape CSS below ... */
+/* Find this part in your CSS and update the width/height */
+.banner-logo {
+    width: 150px;        /* Changed from 80px to 150px */
+    height: 150px;       /* Changed from 80px to 150px */
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px; /* Added a bit more space below the bigger logo */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.banner-title {
+    font-size: 3.5rem;
+    color: #1a1a4a;
+    margin: 0;
+    letter-spacing: 5px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.banner-tagline {
+    font-size: 1rem;
+    color: #444;
+    letter-spacing: 4px;
+    margin-top: 5px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.banner-url {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 15px;
+    font-weight: 400;
+}
+
+/* Geometric Shapes */
+.banner-shapes-left, 
+.banner-shapes-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 30%;
+    background: #1a1a4a;
+    transform: skewX(-20deg);
+    z-index: 1;
+}
+
+.banner-shapes-left {
+    left: -10%;
+    border-right: 15px solid #3B82F6;
+}
+
+.banner-shapes-right {
+    right: -10%;
+    border-left: 15px solid #3B82F6;
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+    .brand-banner { height: 220px; }
+    .banner-title { font-size: 2rem; }
+    .banner-tagline { font-size: 0.7rem; letter-spacing: 2px; }
+    .banner-shapes-left { left: -20%; }
+    .banner-shapes-right { right: -20%; }
+}
+/* --- NEW DOMAINS SECTION STYLES --- */
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 0 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.domain-card {
+  background-color: #1e1e2f; /* Dark card background from image */
+  padding: 2.5rem;
+  border-radius: 15px;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+}
+
+.domain-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  border-color: #8a2be2; /* Purple border on hover */
+}
+
+.domain-icon {
+  font-size: 2rem;
+  color: #8a2be2; /* Purple color for icon */
+  margin-bottom: 1.5rem;
+  background: rgba(138, 43, 226, 0.1); /* Light purple background */
+  padding: 15px;
+  border-radius: 12px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.domain-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.domain-card p {
+  color: #b0b0b0; /* Dimmed text color */
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  flex-grow: 1; /* Pushes the button to the bottom */
+}
+
+.domain-duration {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.apply-button {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(90deg, #8a2be2, #ff69b4); /* Purple to pink gradient */
+  color: white;
+  text-decoration: none;
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: filter 0.3s ease;
+}
+
+.apply-button:hover {
+  filter: brightness(1.1); /* Makes it slightly brighter on hover */
+}
+
+.apply-button i {
+  margin-left: 10px; /* Space between text and arrow icon */
+}
+/* --- FULL WIDTH CAREER CTA BARRIER --- */
+.career-cta-section {
+    position: relative;
+    width: 100vw;           /* Forces it to be as wide as the screen */
+    max-width: 100vw;
+    left: 50%;              /* Centering trick start */
+    right: 50%;
+    margin-left: -50vw;     /* Pulls it to the left edge */
+    margin-right: -50vw;    /* Pulls it to the right edge */
+    
+    /* Background moves here to cover the full width */
+    background: #0f172a;    
+    background: linear-gradient(135deg, #0f172a 0%, #172033 100%);
+    
+    padding: 80px 20px;     /* Height of the section */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 4rem;       /* Spacing from previous section */
+    margin-bottom: 0;
+}
+
+.career-cta-box {
+    /* The box now just holds the text in the center */
+    background: transparent; 
+    box-shadow: none;       /* Remove shadow since the whole bar is dark */
+    width: 100%;
+    max-width: 900px;       /* Keeps text readable in the middle */
+    text-align: center;
+    padding: 0;
+    color: white;
+    border-radius: 0;       /* No rounded corners for full-width bars */
+}
+
+/* Keep the text and button styles the same */
+.career-cta-box h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.career-cta-box p {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .career-cta-section { padding: 50px 20px; }
+    .career-cta-box h1 { font-size: 2rem; }
+}
+/* --- BUTTON CONTAINER --- */
+.cta-buttons {
+    display: flex;
+    gap: 20px; /* Space between buttons */
+    justify-content: center;
+    flex-wrap: wrap; /* Stacks buttons on mobile */
+}
+
+/* --- WHITE BUTTON (Apply Now) --- */
+.btn-white {
+    background-color: white;
+    color: #0f172a; /* Dark text */
+    padding: 14px 35px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-white:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* --- OUTLINE BUTTON (Contact Support) --- */
+.btn-outline {
+    background-color: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+    padding: 14px 35px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Light fade on hover */
+    border-color: white;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .career-cta-box { padding: 40px 20px; }
+    .career-cta-box h1 { font-size: 2rem; }
+    .cta-buttons { flex-direction: column; }
+}
+/* --- FAQ SECTION STYLES --- */
+.faq-section {
+    max-width: 900px;
+    margin: 4rem auto;
+    padding: 0 20px;
+}
+
+.faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Space between questions */
+}
+
+/* The Box Styling */
+.faq-card {
+    background: #151A23; /* Dark card background (matches your theme) */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.faq-card:hover {
+    border-color: #3B82F6; /* Blue border on hover */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* The Question Text (Clickable part) */
+summary {
+    list-style: none; /* Hides default triangle */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: white;
+}
+
+/* Custom Arrow Icon */
+summary i {
+    color: #3B82F6;
+    transition: transform 0.3s ease;
+}
+
+/* Rotate arrow when open */
+details[open] summary i {
+    transform: rotate(180deg);
+}
+
+/* The Answer Text */
+.faq-answer {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #94A3B8; /* Grey text */
+    line-height: 1.6;
+    animation: fadeIn 0.3s ease-in;
+}
+
+/* Remove default marker in some browsers */
+summary::-webkit-details-marker {
+    display: none;
+}
+/* --- CERTIFICATE SECTION STYLES --- */
+.cert-section {
+    background-color: #0B0E14; /* Matches your dark theme */
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.cert-container {
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    gap: 60px; /* Space between text and image */
+    flex-wrap: wrap; /* Stacks on mobile */
+}
+
+/* Left Column Styling */
+.cert-text-col {
+    flex: 1;
+    min-width: 300px;
+}
+
+.badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 215, 0, 0.1); /* Slight gold tint */
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    color: #ffd700; /* Gold text */
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.cert-text-col h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.gradient-text-cert {
+    background: linear-gradient(90deg, #60a5fa, #c084fc); /* Blue to Purple */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cert-text-col p {
+    color: #94A3B8;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+/* Button Area */
+.cert-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-outline-cert {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-cert:hover {
+    border-color: white;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Right Column (Image) Styling */
+.cert-image-col {
+    flex: 1;
+    min-width: 300px;
+    position: relative; /* Needed for the floating badge */
+}
+
+.cert-img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transform: perspective(1000px) rotateY(-5deg); /* Slight 3D tilt effect */
+    transition: transform 0.5s ease;
+}
+
+.cert-image-col:hover .cert-img {
+    transform: perspective(1000px) rotateY(0deg); /* Flattens on hover */
+}
+
+/* Floating 'Verified' Badge */
+.valid-status-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: float 3s ease-in-out infinite;
+}
+
+.status-icon {
+    width: 35px;
+    height: 35px;
+    background: #dcfce7; /* Light green bg */
+    color: #16a34a; /* Green check */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-label {
+    font-size: 0.7rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.status-value {
+    font-size: 0.9rem;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .cert-container { flex-direction: column; text-align: center; }
+    .cert-text-col h1 { font-size: 2rem; }
+    .cert-buttons { justify-content: center; }
+    .valid-status-badge { right: 10px; bottom: -10px; }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+/* --- STUNNING APPLY BUTTON WITH LOGO --- */
+.btn-stunning {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px; /* Space between logo and text */
+    
+    /* Big & Bold Size */
+    padding: 15px 50px; /* Wider padding */
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    
+    /* Visuals */
+    background: white;
+    color: #0f172a; /* Dark Navy Text for contrast */
+    border-radius: 60px; /* Pill shape */
+    text-decoration: none;
+    
+    /* Glow & Shadow */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 
+                0 0 0 4px rgba(255, 255, 255, 0.1);
+    
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Style the Logo inside the button */
+.btn-logo-img {
+    width: 40px;       /* Size of the logo */
+    height: 40px;
+    border-radius: 50%; /* Make it perfectly round */
+    object-fit: cover;
+    border: 2px solid #e2e8f0; /* Subtle grey border around the logo */
+}
+
+/* Hover Effects */
+.btn-stunning:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 
+                0 0 25px rgba(255, 255, 255, 0.5); /* Strong white glow */
+    background: #f8fafc;
+}
+
+/* Optional: Shine Animation */
+.btn-stunning::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    transition: 0.6s;
+}
+
+.btn-stunning:hover::after {
+    left: 100%;
+}
